@@ -36,7 +36,7 @@ for(var i=0;i<n;i++){var q=d[i];q.x+=q.vx*dt;q.y+=q.vy*dt;if(q.y<-5)q.y=L.H+5;if
 var dx=q.x-cur.x,dy=q.y-cur.y,l=Math.max(0,1-Math.sqrt(dx*dx+dy*dy)/R),a=.04+.8*l*l*(.65+.35*Math.sin(t/500+q.ph));
 x.fillStyle='rgba(207,227,255,'+a+')';x.beginPath();x.arc(q.x,q.y,q.r*(1+l),0,6.283);x.fill()}})}
 /* 2. Don't Look Back: eyes in the dark that close when your light finds them */
-var dl=$('body.gp:not(.red) .top');
+var dl=$('body.gp:not(.red):not(.gta) .top');
 if(dl){var E=layer(dl),bm=document.createElement('div');bm.className='beam';dl.appendChild(bm);
 var pp=pointer(dl,function(p){if(p.on){bm.style.setProperty('--px',p.x+'px');bm.style.setProperty('--py',p.y+'px')}else{bm.style.setProperty('--px','-999px')}}),eyes=[],next=800,max=MOB?2:3;
 function free(){var blk=$$('.cover,.wrap>div',dl).map(function(e){var r=e.getBoundingClientRect(),h=dl.getBoundingClientRect();return{l:r.left-h.left-24,r:r.right-h.left+24,t:r.top-h.top-24,b:r.bottom-h.top+24}});
@@ -61,6 +61,12 @@ function upd(){tk=0;var m=document.documentElement.scrollHeight-innerHeight,f=m>
 b.textContent=hh+':'+(mm<10?'0':'')+mm+' AM';u.style.width=f*100+'%';c.classList.toggle('show',scrollY>140);
 var dn=f>.995;c.classList.toggle('done',dn);sm.textContent=dn?'YOU SURVIVED':'SHIFT CLOCK'}
 addEventListener('scroll',function(){if(!tk)tk=requestAnimationFrame(upd)},{passive:true});addEventListener('resize',upd);upd()}
+/* 3b. GTA 6 Mythpat Edition: wanted level rises as you scroll */
+if($('body.gta')){var w=document.createElement('div'),wt=0;w.className='wanted';w.setAttribute('aria-hidden','true');
+w.innerHTML='WANTED<div><i>★</i><i>★</i><i>★</i><i>★</i><i>★</i></div>';document.body.appendChild(w);var ss=$$('i',w);
+function wu(){wt=0;var m=document.documentElement.scrollHeight-innerHeight,f=m>0?Math.min(1,scrollY/m):0,n=Math.round(f*5);
+ss.forEach(function(s,i){s.classList.toggle('on',i<n)});w.classList.toggle('show',scrollY>140);w.classList.toggle('max',n===5)}
+addEventListener('scroll',function(){if(!wt)wt=requestAnimationFrame(wu)},{passive:true});addEventListener('resize',wu);wu()}
 /* 4. glitch headline on game pages */
 var gh=$('.top h1');
 if(gh){gh.dataset.text=gh.textContent;gh.classList.add('glitch');
